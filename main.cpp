@@ -3,79 +3,53 @@
 #include <windows.h>
 using namespace std;
 
-bool bIsRunning = true;
-
-int PlayerX = 1;
-int PlayerY = 1;
-char PlayerShape = 'P';
-
-int MonsterX = 5;
-int MonsterY = 5;
-char MonsterShape = 'M';
-
-int KeyCode;
-
-void Input()
+struct FCharacter
 {
-    KeyCode = _getch();
-}
+	int X;
+	int Y;
+	char Shape;
+};
 
-void Process()
+FCharacter Characters[3];
+
+void RenderCharacter(FCharacter InData)
 {
-    if (KeyCode == 'w')
-    {
-        PlayerY--;
-    }
-    else if (KeyCode == 's')
-    {
-        PlayerY++;
-    }
-    else if (KeyCode == 'a')
-    {
-        PlayerX--;
-    }
-    else if (KeyCode == 'd')
-    {
-        PlayerX++;
-    }
-    else if (KeyCode == 'q') 
-    {
-        bIsRunning = false;
-    }
+	COORD Position;
+	Position.X = InData.X;
+	Position.Y = InData.Y;
+
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Position);
+	cout << InData.Shape;
 }
 
 void Render()
 {
-    system("cls");
-    for (int Y = 0; Y < 20; ++Y)
-    {
-        for (int X = 0; X < 20; ++X)
-        {
-            if (PlayerX == X && PlayerY == Y)
-            {
-                cout << PlayerShape;
-            }
-            else if (MonsterX == X && MonsterY == Y)
-            {
-                cout << MonsterShape;
-            }
-            else
-            {
-                cout << ' ';
-            }
-        }
-        cout << endl;
-    }
+	for (int i = 0; i < 3; ++i)
+	{
+		RenderCharacter(Characters[i]);
+	}
 }
 
+void Init()
+{
+	Characters[0].X = 1;
+	Characters[0].Y = 1;
+	Characters[0].Shape = 'P';
+
+	Characters[1].X = 10;
+	Characters[1].Y = 10;
+	Characters[1].Shape = 'M';
+
+	Characters[2].X = 5;
+	Characters[2].Y = 5;
+	Characters[2].Shape = 'M';
+}
+
+// entrypoint
 int main()
 {
-    while (bIsRunning)
-    {
-        Input();
-        Process();
-        Render();
-    }
+	Init();
+	Render();
 
-    return 0;
+	return 0;
 }
