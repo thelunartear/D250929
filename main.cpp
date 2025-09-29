@@ -75,7 +75,6 @@ int main()
         Input();
         Process();
         Render();
-        Sleep(100);
     }
 
     return 0;
